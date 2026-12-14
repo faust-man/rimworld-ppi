@@ -190,6 +190,9 @@ namespace PersonaPsycastInfusion
 
         private static void ApplyGameplay()
         {
+            if (settings.Gameplay.Remove("minimumIntellectual", out var previousMinimum)
+                && !settings.Gameplay.ContainsKey(nameof(InfusionSettings.minimumCrafting)))
+                settings.Gameplay[nameof(InfusionSettings.minimumCrafting)] = previousMinimum;
             foreach (var field in GameplayFields)
                 if (settings.Gameplay.TryGetValue(field.Name, out var text) && TryParse(field.FieldType, text, out var value))
                     field.SetValue(InfusionRules.Settings, value);

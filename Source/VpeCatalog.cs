@@ -105,6 +105,7 @@ namespace PersonaPsycastInfusion
         int MasterLevel(Pawn master);
         bool Knows(Pawn master, Def def);
         float FocusCost(Pawn pawn, Def def);
+        float BaseEntropyGain(Def def);
         Gizmo GetGizmo(InfusionComp source, Pawn pawn, Def def);
         bool Validate(InfusionComp source, Pawn pawn, LocalTargetInfo target, LocalTargetInfo secondary = default);
         int WarmupTicks(InfusionComp source, Pawn pawn);

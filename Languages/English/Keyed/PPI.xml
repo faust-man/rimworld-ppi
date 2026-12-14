@@ -64,7 +64,8 @@
   <PPI_OrderQueueFailed>The infusion order could not be queued. Check the station and your selections.</PPI_OrderQueueFailed>
   <PPI_NoPsycasters>No available psycasters on this map.</PPI_NoPsycasters>
   <PPI_MasterUnavailable>Select an available psycaster.</PPI_MasterUnavailable>
-  <PPI_MasterIntellectual>Requires Intellectual {0}. Selected psycaster has {1}.</PPI_MasterIntellectual>
+  <PPI_MasterCrafting>Requires Crafting {0}. Selected worker has {1}.</PPI_MasterCrafting>
+  <PPI_MasterCraftingDisabled>The selected worker cannot craft.</PPI_MasterCraftingDisabled>
   <PPI_MasterLevel>Requires psycaster level {0} in this psycast’s system. Selected psycaster has {1}.</PPI_MasterLevel>
   <PPI_MasterDoesNotKnow>To use eltex, the selected psycaster must know this psycast.</PPI_MasterDoesNotKnow>
   <PPI_WeaponLevelLimit>This psycast requires level {0}. The weapon’s quality allows up to level {1}.</PPI_WeaponLevelLimit>

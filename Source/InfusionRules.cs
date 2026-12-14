@@ -23,8 +23,6 @@ namespace PersonaPsycastInfusion
         public string eltexDef = "Eltex";
         public float minimumFocusPrice = 5;
         public float storageTimeRate = 0.25f;
-        public float timeRechargeBase = 2;
-        public float timeRechargeHourCap = 1440;
         public int cooldownBaseSeconds = 5;
         public int cooldownPerLevelSeconds = 5;
         public int cooldownMaxSeconds = 300;
@@ -40,7 +38,7 @@ namespace PersonaPsycastInfusion
         public float memorySleepRecoveryFactor = 1.5f;
         public float memoryMeditationRecoveryFactor = 2;
         public int workTicks = 6000;
-        public int minimumIntellectual = 8;
+        public int minimumCrafting = 8;
         public int minimumPsylink = 1;
         public float qualificationMultiplier = 1;
         public float marketFactor = 100;
@@ -169,10 +167,11 @@ namespace PersonaPsycastInfusion
             if (master?.skills == null || master.Dead || master.Downed
                 || source == InfusionSource.Eltex && !CanSelectMaster(master))
                 return "PPI_MasterUnavailable".Translate();
-            int intellectual = master.skills.GetSkill(SkillDefOf.Intellectual).Level;
-            int minimumIntellectual = Math.Max(0, Settings.minimumIntellectual);
-            if (intellectual < minimumIntellectual)
-                return "PPI_MasterIntellectual".Translate(minimumIntellectual, intellectual);
+            var crafting = master.skills.GetSkill(SkillDefOf.Crafting);
+            if (crafting.TotallyDisabled) return "PPI_MasterCraftingDisabled".Translate();
+            int minimumCrafting = Math.Max(0, Settings.minimumCrafting);
+            if (crafting.Level < minimumCrafting)
+                return "PPI_MasterCrafting".Translate(minimumCrafting, crafting.Level);
             if (source == InfusionSource.Neuroformer) return null;
             int required = ability.GetModExtension<PsycastInfusionExtension>()?.masterLevel ?? 0;
             int minimum = Math.Max(1, Settings.minimumPsylink);
@@ -234,10 +233,15 @@ namespace PersonaPsycastInfusion
 
         internal static double RechargeTicks(Def ability, int quality)
         {
-            double hours = Math.Min(Positive(Settings.timeRechargeHourCap, 1440),
-                Math.Pow(Positive(Settings.timeRechargeBase, 2), CalculationLevel(ability)));
-            double dailyFocus = 50 + 10 * Math.Max(0, quality - (int)QualityCategory.Normal);
-            return Math.Max(2 * hours * Hour, Day * BaseFocusPrice(ability) / dailyFocus);
+            double price = BaseFocusPrice(ability);
+            float heat = ability is AbilityDef royalty ? royalty.EntropyGain
+                : VpeCatalog.Adapter?.BaseEntropyGain(ability) ?? 0;
+            double qualityFactor = 1 + 0.2 * Math.Max(0, quality - (int)QualityCategory.Normal);
+            double timeHours = price / (1.5 * qualityFactor) + NonNegative(heat, 0) / 5d;
+            double focusLock = Math.Max(Math.Max(0, Settings.focusLockHours),
+                Cooldown(CalculationLevel(ability)) / (double)Hour);
+            double focusHours = focusLock + price * Math.Max(1, Settings.focusRechargeHours) / FocusLimit(quality);
+            return Math.Max(timeHours, 1.2 * focusHours) * Hour;
         }
 
         internal static int Cooldown(int level)

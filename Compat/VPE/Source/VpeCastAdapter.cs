@@ -72,6 +72,8 @@ namespace PersonaPsycastInfusion
             return pawn == null ? extension.psyfocusCost : extension.GetPsyfocusUsedByPawn(pawn);
         }
 
+        public float BaseEntropyGain(Def def) => (def as VefAbilityDef)?.Psycast()?.entropyGain ?? 0;
+
         public Gizmo GetGizmo(InfusionComp source, Pawn pawn, Def definition)
         {
             if (!Supports(definition)) return null;

@@ -381,7 +381,7 @@ namespace PersonaPsycastInfusion
                 && !pawn.WorkTagIsDisabled(WorkTags.Crafting)
                 && pawn.CanReach(bench, PathEndMode.InteractionCell, Danger.Some)
                 && (item == null || pawn.CanReach(item, PathEndMode.Touch, Danger.Some)))
-            .OrderByDescending(pawn => pawn.skills.GetSkill(SkillDefOf.Intellectual).Level).FirstOrDefault();
+            .OrderByDescending(pawn => pawn.skills.GetSkill(SkillDefOf.Crafting).Level).FirstOrDefault();
 
         public override void DoWindowContents(Rect rect)
         {

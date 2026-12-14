@@ -33,7 +33,7 @@
   <PPI_InvalidWeapon>Выберите подходящее синхрооружие без инфузии.</PPI_InvalidWeapon>
   <PPI_UnsupportedAbility>PPI пока не умеет воспроизводить этот псикаст через оружие.</PPI_UnsupportedAbility>
   <PPI_QualityTooLow>У оружия недостаточное качество для этого псикаста.</PPI_QualityTooLow>
-  <PPI_Unqualified>Псикастеру не хватает интеллекта, уровня пси-связи или знания способности.</PPI_Unqualified>
+  <PPI_Unqualified>Мастеру не хватает навыка ремесла, уровня пси-связи или знания способности.</PPI_Unqualified>
   <PPI_NoResource>Ресурс для инфузии недоступен.</PPI_NoResource>
   <PPI_TimePreview>Заряды {0} · {1} игровых ч на заряд</PPI_TimePreview>
   <PPI_FocusPreview>Базовая цена {0} п.п. пси-фокуса · КД {1} с</PPI_FocusPreview>
@@ -64,7 +64,8 @@
   <PPI_OrderQueueFailed>Не удалось поставить заказ. Проверьте станцию и выбранные параметры.</PPI_OrderQueueFailed>
   <PPI_NoPsycasters>На карте нет доступных псикастеров.</PPI_NoPsycasters>
   <PPI_MasterUnavailable>Выберите доступного псикастера.</PPI_MasterUnavailable>
-  <PPI_MasterIntellectual>Нужен интеллект {0}. У выбранного псикастера {1}.</PPI_MasterIntellectual>
+  <PPI_MasterCrafting>Нужно ремесло {0}. У выбранного мастера {1}.</PPI_MasterCrafting>
+  <PPI_MasterCraftingDisabled>Выбранному мастеру недоступно ремесло.</PPI_MasterCraftingDisabled>
   <PPI_MasterLevel>Нужен уровень псикастера {0} в системе этой способности. У выбранного псикастера {1}.</PPI_MasterLevel>
   <PPI_MasterDoesNotKnow>Для инфузии за эльтекс выбранный псикастер должен знать эту способность.</PPI_MasterDoesNotKnow>
   <PPI_WeaponLevelLimit>Уровень псикаста {0}. Качество оружия допускает уровень не выше {1}.</PPI_WeaponLevelLimit>
