@@ -59,7 +59,7 @@ namespace PersonaPsycastInfusion
         internal bool HasSustainedEffect => sustainedEffect != null;
 
         internal float FocusCapacity => InfusionRules.FocusLimit(Quality);
-        internal int TimeCapacity => InfusionRules.Charges(Level, Quality);
+        internal int TimeCapacity => InfusionRules.Charges(Level);
         internal float ModeFactor(Pawn pawn)
         {
             switch (mode)

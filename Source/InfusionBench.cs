@@ -491,7 +491,7 @@ namespace PersonaPsycastInfusion
             switch (mode)
             {
                 case PowerMode.Time:
-                    payment = "PPI_TimePreview".Translate(InfusionRules.Charges(level, item == null ? 2 : InfusionRules.Quality(item)),
+                    payment = "PPI_TimePreview".Translate(InfusionRules.Charges(level),
                         (InfusionRules.RechargeTicks(selected, item == null ? 2 : InfusionRules.Quality(item)) / InfusionRules.Hour).ToString("0.#"));
                     break;
                 case PowerMode.Focus:

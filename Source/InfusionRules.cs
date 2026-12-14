@@ -16,7 +16,6 @@ namespace PersonaPsycastInfusion
         public bool allowNpcCasting = true;
         public int noQualityFallback = 2;
         public int[] qualityLevelCaps = { 1, 2, 3, 4, 5, int.MaxValue, int.MaxValue };
-        public int[] timeQualityCaps = { 1, 2, 3, 4, 5, 7, 7 };
         public float[] focusCapacity = { 40, 60, 80, 100, 125, 200, 200 };
         public float[] casterSensitivity = { 0.4f, 0.6f, 0.8f, 1, 1.25f, 2, 2 };
         public float[] virtualHeatCapacity = { 40, 60, 80, 100, 125, 200, 200 };
@@ -24,7 +23,6 @@ namespace PersonaPsycastInfusion
         public string eltexDef = "Eltex";
         public float minimumFocusPrice = 5;
         public float storageTimeRate = 0.25f;
-        public int timeBaseChargeCount = 7;
         public float timeRechargeBase = 2;
         public float timeRechargeHourCap = 1440;
         public int cooldownBaseSeconds = 5;
@@ -223,9 +221,7 @@ namespace PersonaPsycastInfusion
             }
         }
         internal static float BondLimit(int quality) => Math.Min(100, FloatAt(Settings.synchronizationLimit, Defaults.synchronizationLimit, quality));
-        internal static int Charges(int level, int quality) =>
-            level >= 5 ? 1 : Math.Min(Math.Max(1, Math.Max(1, Math.Min(1024, Settings.timeBaseChargeCount)) - level),
-                IntAt(Settings.timeQualityCaps, Defaults.timeQualityCaps, quality));
+        internal static int Charges(int level) => Math.Max(1, 4 - level);
 
         internal static float BaseFocusPrice(Def ability)
         {
@@ -241,7 +237,7 @@ namespace PersonaPsycastInfusion
             double hours = Math.Min(Positive(Settings.timeRechargeHourCap, 1440),
                 Math.Pow(Positive(Settings.timeRechargeBase, 2), CalculationLevel(ability)));
             double dailyFocus = 50 + 10 * Math.Max(0, quality - (int)QualityCategory.Normal);
-            return Math.Max(hours * Hour, Day * BaseFocusPrice(ability) / dailyFocus);
+            return Math.Max(2 * hours * Hour, Day * BaseFocusPrice(ability) / dailyFocus);
         }
 
         internal static int Cooldown(int level)
