@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPI_FocusSickness.label>псионическое истощение</PPI_FocusSickness.label>
+  <PPI_FocusSickness.description>Питание оружия истощило псионические резервы этой пешки.</PPI_FocusSickness.description>
+  <PPI_MemoryErosion.label>эрозия памяти</PPI_MemoryErosion.label>
+  <PPI_MemoryErosion.description>Автономные псикасты повредили память этой пешки.</PPI_MemoryErosion.description>
+  <PPI_MemoryErosion.stages.0.label>угасание воспоминаний</PPI_MemoryErosion.stages.0.label>
+  <PPI_MemoryErosion.stages.1.label>ослабление связей</PPI_MemoryErosion.stages.1.label>
+  <PPI_MemoryErosion.stages.2.label>утрата знаний</PPI_MemoryErosion.stages.2.label>
+  <PPI_MemoryErosion.stages.3.label>критическая эрозия</PPI_MemoryErosion.stages.3.label>
+  <PPI_PsySynchronization.label>пси-синхронизация</PPI_PsySynchronization.label>
+  <PPI_PsySynchronization.description>Связь с синхрооружием изменяет возможности носителя. Сила эффектов зависит от текущей степени синхронизации и соответствия выбранному режиму питания.</PPI_PsySynchronization.description>
+  <PPI_FocusRechargeLock.label>поглощение пси-фокуса заблокировано</PPI_FocusRechargeLock.label>
+  <PPI_FocusRechargeLock.description>Оружие временно не может поглощать пси-фокус.</PPI_FocusRechargeLock.description>
+</LanguageData>

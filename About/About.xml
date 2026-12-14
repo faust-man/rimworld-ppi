@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Persona Psycast Infusion</name>
+  <author>faust-man</author>
+  <packageId>faustman.personapsycastinfusion</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>faustman.psycastframework</packageId><displayName>Psycast Framework</displayName></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>ludeon.rimworld.royalty</packageId><displayName>Royalty</displayName></li>
+  </modDependencies>
+  <loadAfter><li>faustman.psycastframework</li><li>ludeon.rimworld.royalty</li><li>brrainz.harmony</li></loadAfter>
+  <description>Infuse persona weapons with autonomous psycasts powered by Time, Focus or Memory.</description>
+</ModMetaData>
+

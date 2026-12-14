@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPI_BenchTitle>Psycast infusion station</PPI_BenchTitle>
+  <PPI_CreateOrder>Configure infusion</PPI_CreateOrder>
+  <PPI_CancelOrder>Cancel infusion</PPI_CancelOrder>
+  <PPI_QueueOrder>Queue infusion</PPI_QueueOrder>
+  <PPI_SelectWeapon>Select weapon</PPI_SelectWeapon>
+  <PPI_SelectMaster>Select psycaster</PPI_SelectMaster>
+  <PPI_AllLevels>All levels</PPI_AllLevels>
+  <PPI_ShowUnavailable>Show unavailable psycasts</PPI_ShowUnavailable>
+  <PPI_NoOptions>No options available</PPI_NoOptions>
+  <PPI_Time>Time</PPI_Time>
+  <PPI_Focus>Focus</PPI_Focus>
+  <PPI_Memory>Memory</PPI_Memory>
+  <PPI_Neuroformer>Neuroformer</PPI_Neuroformer>
+  <PPI_Eltex>Eltex</PPI_Eltex>
+  <PPI_CastUnavailable>This weapon's psycast is unavailable.</PPI_CastUnavailable>
+  <PPI_Cooldown>The weapon is recovering.</PPI_Cooldown>
+  <PPI_NoCharges>The weapon has no ready charges.</PPI_NoCharges>
+  <PPI_NotEnoughFocus>The weapon has insufficient psyfocus.</PPI_NotEnoughFocus>
+  <PPI_MissingAbility>Missing psycast definition {0}.</PPI_MissingAbility>
+  <PPI_FatalMemory>This cast will annihilate the caster and destroy everything they carry. Proceed?</PPI_FatalMemory>
+  <PPI_TimeStatus>Charges {0}/{1}</PPI_TimeStatus>
+  <PPI_TimeRechargeRemaining>Next charge in {0}</PPI_TimeRechargeRemaining>
+  <PPI_TimeRechargePaused>Recharge paused</PPI_TimeRechargePaused>
+  <PPI_OriginalComaDelay>The weapon converts the caster's original coma cost into an additional delay.</PPI_OriginalComaDelay>
+  <PPI_FocusStatus>Weapon psyfocus {0}/{1}</PPI_FocusStatus>
+  <PPI_PauseFocus>Toggle psyfocus absorption.</PPI_PauseFocus>
+  <PPI_ErosionPrice>Erosion per cast {0}</PPI_ErosionPrice>
+  <PPI_OrderStatus>Infusion {0} · {1} · work remaining {2}</PPI_OrderStatus>
+  <PPI_WorkRequired>Work required {0}</PPI_WorkRequired>
+  <PPI_OrderPaused>Order paused</PPI_OrderPaused>
+  <PPI_OrderDone>Psycast infused into {0}.</PPI_OrderDone>
+  <PPI_InvalidWeapon>Select an eligible persona weapon without an infusion.</PPI_InvalidWeapon>
+  <PPI_UnsupportedAbility>PPI cannot cast this psycast from a weapon yet.</PPI_UnsupportedAbility>
+  <PPI_QualityTooLow>The weapon quality is too low for this psycast.</PPI_QualityTooLow>
+  <PPI_Unqualified>The psycaster lacks the required skill, psylink level or knowledge.</PPI_Unqualified>
+  <PPI_NoResource>The infusion resource is unavailable.</PPI_NoResource>
+  <PPI_TimePreview>Charges {0} · {1} game hours per charge</PPI_TimePreview>
+  <PPI_FocusPreview>Base cost {0} psyfocus points · recovery {1} s</PPI_FocusPreview>
+  <PPI_MemoryPreview>Erosion {0} · recovery {1} s</PPI_MemoryPreview>
+  <PPI_WeaponFocus>Weapon psyfocus</PPI_WeaponFocus><PPI_Pause>Pause</PPI_Pause><PPI_Resume>Resume</PPI_Resume>
+  <PPI_CooldownRemaining>The weapon is recovering. {0} remaining.</PPI_CooldownRemaining>
+  <PPI_MissingMode>Power mode provider {0} is unavailable.</PPI_MissingMode>
+  <PPI_AllPaths>All paths</PPI_AllPaths><PPI_Search>Search by psycast name</PPI_Search>
+  <PPI_NeuroquakeWarning>Neuroquake affects nearby creatures and factions. The weapon will have an extended recovery period. Use neuroquake?</PPI_NeuroquakeWarning>
+  <PPI_ChannelActive>A sustained psycast is active.</PPI_ChannelActive>
+  <PPI_EndChannel>End sustained psycast</PPI_EndChannel>
+  <PPI_StandardInfusion>Standard infusion</PPI_StandardInfusion>
+  <PPI_BondDegree>Degree {0}</PPI_BondDegree>
+  <PPI_PerfectBond>Perfect bond</PPI_PerfectBond>
+  <PPI_SettingsPsycasts>Psycast blocklist</PPI_SettingsPsycasts>
+  <PPI_SettingsGameplay>Gameplay settings</PPI_SettingsGameplay>
+  <PPI_SettingsBlockHelp>Check a psycast to block it. Hover over an entry for adapter information.</PPI_SettingsBlockHelp>
+  <PPI_SettingsOnlyBlocked>Blocked only</PPI_SettingsOnlyBlocked>
+  <PPI_SettingsClearBlocked>Clear blocklist</PPI_SettingsClearBlocked>
+  <PPI_BlockedPsycast>This psycast is blocked in the mod settings.</PPI_BlockedPsycast>
+  <PPI_SettingsWeapons>Weapons</PPI_SettingsWeapons>
+  <PPI_SettingsWeaponsHelp>Check a weapon to allow its ordinary version at the station. Turn off “Enabled only” to find more weapons.</PPI_SettingsWeaponsHelp>
+  <PPI_SettingsOnlyAllowedWeapons>Enabled only</PPI_SettingsOnlyAllowedWeapons>
+  <PPI_SelectPsycastToQueue>Select a psycast from the list.</PPI_SelectPsycastToQueue>
+  <PPI_SelectWeaponToQueue>Select the weapon to infuse.</PPI_SelectWeaponToQueue>
+  <PPI_SelectMasterToQueue>Select a psycaster to perform the infusion.</PPI_SelectMasterToQueue>
+  <PPI_QueueOrderHelp>The selected psycaster takes the order through Crafting.</PPI_QueueOrderHelp>
+  <PPI_OrderQueueFailed>The infusion order could not be queued. Check the station and your selections.</PPI_OrderQueueFailed>
+  <PPI_NoPsycasters>No available psycasters on this map.</PPI_NoPsycasters>
+  <PPI_MasterUnavailable>Select an available psycaster.</PPI_MasterUnavailable>
+  <PPI_MasterIntellectual>Requires Intellectual {0}. Selected psycaster has {1}.</PPI_MasterIntellectual>
+  <PPI_MasterLevel>Requires psycaster level {0} in this psycast’s system. Selected psycaster has {1}.</PPI_MasterLevel>
+  <PPI_MasterDoesNotKnow>To use eltex, the selected psycaster must know this psycast.</PPI_MasterDoesNotKnow>
+  <PPI_WeaponLevelLimit>This psycast requires level {0}. The weapon’s quality allows up to level {1}.</PPI_WeaponLevelLimit>
+  <PPI_PercentagePoints>pp</PPI_PercentagePoints>
+  <PPI_ActiveEffects>Effects</PPI_ActiveEffects>
+  <PPI_BonusSensitivity>Psychic sensitivity {0}</PPI_BonusSensitivity>
+  <PPI_BonusManipulation>Manipulation {0}</PPI_BonusManipulation>
+  <PPI_BonusWork>Global work speed {0}</PPI_BonusWork>
+  <PPI_BonusHealing>Natural healing rate {0}</PPI_BonusHealing>
+  <PPI_BonusBirthday>Chance to cancel biological aging on a birthday {0}</PPI_BonusBirthday>
+  <PPI_BonusAgeIllness>Chance of age-related ailments {0}</PPI_BonusAgeIllness>
+  <PPI_BonusMovement>Movement speed {0}</PPI_BonusMovement>
+  <PPI_BonusDodge>Melee dodge chance {0}</PPI_BonusDodge>
+  <PPI_BonusMeleeCooldown>Melee attack cooldown {0}</PPI_BonusMeleeCooldown>
+  <PPI_BonusParry>Melee parry chance {0}</PPI_BonusParry>
+  <PPI_BonusHit>Melee hit chance {0}</PPI_BonusHit>
+  <PPI_BonusIncomingDamage>Incoming weapon damage {0}</PPI_BonusIncomingDamage>
+  <PPI_BonusPainShockThreshold>Pain shock threshold {0}</PPI_BonusPainShockThreshold>
+  <PPI_BonusMeleeDamage>Melee damage {0}</PPI_BonusMeleeDamage>
+  <PPI_BonusPenetration>Melee armor penetration {0}</PPI_BonusPenetration>
+  <PPI_BonusPerfectMemory>Heals 1 point of injury damage per day.</PPI_BonusPerfectMemory>
+  <PPI_ErosionMood>Mood {0}</PPI_ErosionMood>
+  <PPI_ErosionMemories>Further memory-powered casts can erase memories and reduce recreation.</PPI_ErosionMemories>
+  <PPI_ErosionSocial>Further memory-powered casts can weaken relationships.</PPI_ErosionSocial>
+  <PPI_ErosionExperience>Further memory-powered casts can erase skill experience.</PPI_ErosionExperience>
+  <PPI_ErosionCritical>Experience gain, recreation gain and erosion recovery are {0} of normal.</PPI_ErosionCritical>
+  <PPI_WeaponCast>Weapon psycast · {0}</PPI_WeaponCast>
+  <PPI_WeaponCastTime>Uses 1 weapon charge.</PPI_WeaponCastTime>
+  <PPI_WeaponCastFocus>Base weapon psyfocus cost {0}.</PPI_WeaponCastFocus>
+  <PPI_WeaponCastMemory>Adds {0} memory erosion.</PPI_WeaponCastMemory>
+</LanguageData>
+
+
+
+

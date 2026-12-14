@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPI_BenchTitle>Станция псионической инфузии</PPI_BenchTitle>
+  <PPI_CreateOrder>Настроить инфузию</PPI_CreateOrder>
+  <PPI_CancelOrder>Отменить инфузию</PPI_CancelOrder>
+  <PPI_QueueOrder>Поставить заказ</PPI_QueueOrder>
+  <PPI_SelectWeapon>Выбрать оружие</PPI_SelectWeapon>
+  <PPI_SelectMaster>Выбрать псикастера</PPI_SelectMaster>
+  <PPI_AllLevels>Все уровни</PPI_AllLevels>
+  <PPI_ShowUnavailable>Показать недоступные псикасты</PPI_ShowUnavailable>
+  <PPI_NoOptions>Нет доступных вариантов</PPI_NoOptions>
+  <PPI_Time>Время</PPI_Time>
+  <PPI_Focus>Фокус</PPI_Focus>
+  <PPI_Memory>Память</PPI_Memory>
+  <PPI_Neuroformer>Нейроформер</PPI_Neuroformer>
+  <PPI_Eltex>Эльтекс</PPI_Eltex>
+  <PPI_CastUnavailable>Псикаст этого оружия недоступен.</PPI_CastUnavailable>
+  <PPI_Cooldown>Оружие восстанавливается.</PPI_Cooldown>
+  <PPI_NoCharges>У оружия нет готовых зарядов.</PPI_NoCharges>
+  <PPI_NotEnoughFocus>В оружии недостаточно пси-фокуса.</PPI_NotEnoughFocus>
+  <PPI_MissingAbility>Отсутствует определение псикаста {0}.</PPI_MissingAbility>
+  <PPI_FatalMemory>Этот псикаст уничтожит носителя и всё его снаряжение. Продолжить?</PPI_FatalMemory>
+  <PPI_TimeStatus>Заряды {0}/{1}</PPI_TimeStatus>
+  <PPI_TimeRechargeRemaining>До следующего заряда {0}</PPI_TimeRechargeRemaining>
+  <PPI_TimeRechargePaused>Перезарядка приостановлена</PPI_TimeRechargePaused>
+  <PPI_OriginalComaDelay>Оружие заменяет исходную кому кастера дополнительной задержкой.</PPI_OriginalComaDelay>
+  <PPI_FocusStatus>Пси-фокус оружия {0}/{1}</PPI_FocusStatus>
+  <PPI_PauseFocus>Приостановить или возобновить поглощение пси-фокуса.</PPI_PauseFocus>
+  <PPI_ErosionPrice>Эрозия за применение {0}</PPI_ErosionPrice>
+  <PPI_OrderStatus>Инфузия {0} · {1} · осталось работы {2}</PPI_OrderStatus>
+  <PPI_WorkRequired>Объём работы {0}</PPI_WorkRequired>
+  <PPI_OrderPaused>Заказ приостановлен</PPI_OrderPaused>
+  <PPI_OrderDone>Псикаст встроен в {0}.</PPI_OrderDone>
+  <PPI_InvalidWeapon>Выберите подходящее синхрооружие без инфузии.</PPI_InvalidWeapon>
+  <PPI_UnsupportedAbility>PPI пока не умеет воспроизводить этот псикаст через оружие.</PPI_UnsupportedAbility>
+  <PPI_QualityTooLow>У оружия недостаточное качество для этого псикаста.</PPI_QualityTooLow>
+  <PPI_Unqualified>Псикастеру не хватает интеллекта, уровня пси-связи или знания способности.</PPI_Unqualified>
+  <PPI_NoResource>Ресурс для инфузии недоступен.</PPI_NoResource>
+  <PPI_TimePreview>Заряды {0} · {1} игровых ч на заряд</PPI_TimePreview>
+  <PPI_FocusPreview>Базовая цена {0} п.п. пси-фокуса · КД {1} с</PPI_FocusPreview>
+  <PPI_MemoryPreview>Эрозия {0} · КД {1} с</PPI_MemoryPreview>
+  <PPI_WeaponFocus>Пси-фокус оружия</PPI_WeaponFocus><PPI_Pause>Пауза</PPI_Pause><PPI_Resume>Возобновить</PPI_Resume>
+  <PPI_CooldownRemaining>Оружие восстанавливается. Осталось {0}.</PPI_CooldownRemaining>
+  <PPI_MissingMode>Провайдер режима {0} отсутствует.</PPI_MissingMode>
+  <PPI_AllPaths>Все пути</PPI_AllPaths><PPI_Search>Поиск по названию псикаста</PPI_Search>
+  <PPI_NeuroquakeWarning>Нейроземлетрясение затронет ближайших существ и отношения с фракциями. Оружию понадобится дополнительное время на восстановление. Применить?</PPI_NeuroquakeWarning>
+  <PPI_ChannelActive>Поддерживаемый псикаст ещё активен.</PPI_ChannelActive>
+  <PPI_EndChannel>Завершить поддержание</PPI_EndChannel>
+  <PPI_StandardInfusion>Стандартная инфузия</PPI_StandardInfusion>
+  <PPI_BondDegree>Степень {0}</PPI_BondDegree>
+  <PPI_PerfectBond>Совершенная связь</PPI_PerfectBond>
+  <PPI_SettingsPsycasts>Запрещённые псикасты</PPI_SettingsPsycasts>
+  <PPI_SettingsGameplay>Игровые параметры</PPI_SettingsGameplay>
+  <PPI_SettingsBlockHelp>Отметьте псикасты, которые хотите запретить. Наведите курсор на строку, чтобы проверить наличие адаптера.</PPI_SettingsBlockHelp>
+  <PPI_SettingsOnlyBlocked>Только запрещённые</PPI_SettingsOnlyBlocked>
+  <PPI_SettingsClearBlocked>Очистить список запретов</PPI_SettingsClearBlocked>
+  <PPI_BlockedPsycast>Этот псикаст запрещён в настройках мода.</PPI_BlockedPsycast>
+  <PPI_SettingsWeapons>Оружие</PPI_SettingsWeapons>
+  <PPI_SettingsWeaponsHelp>Отметьте обычное оружие, которое хотите допустить к инфузии. Снимите «Только включённые», чтобы найти другие модели.</PPI_SettingsWeaponsHelp>
+  <PPI_SettingsOnlyAllowedWeapons>Только включённые</PPI_SettingsOnlyAllowedWeapons>
+  <PPI_SelectPsycastToQueue>Выберите псикаст в списке.</PPI_SelectPsycastToQueue>
+  <PPI_SelectWeaponToQueue>Выберите оружие для инфузии.</PPI_SelectWeaponToQueue>
+  <PPI_SelectMasterToQueue>Выберите псикастера для выполнения заказа.</PPI_SelectMasterToQueue>
+  <PPI_QueueOrderHelp>Выбранный псикастер возьмёт заказ через работу «Ремесло».</PPI_QueueOrderHelp>
+  <PPI_OrderQueueFailed>Не удалось поставить заказ. Проверьте станцию и выбранные параметры.</PPI_OrderQueueFailed>
+  <PPI_NoPsycasters>На карте нет доступных псикастеров.</PPI_NoPsycasters>
+  <PPI_MasterUnavailable>Выберите доступного псикастера.</PPI_MasterUnavailable>
+  <PPI_MasterIntellectual>Нужен интеллект {0}. У выбранного псикастера {1}.</PPI_MasterIntellectual>
+  <PPI_MasterLevel>Нужен уровень псикастера {0} в системе этой способности. У выбранного псикастера {1}.</PPI_MasterLevel>
+  <PPI_MasterDoesNotKnow>Для инфузии за эльтекс выбранный псикастер должен знать эту способность.</PPI_MasterDoesNotKnow>
+  <PPI_WeaponLevelLimit>Уровень псикаста {0}. Качество оружия допускает уровень не выше {1}.</PPI_WeaponLevelLimit>
+  <PPI_PercentagePoints>п. п.</PPI_PercentagePoints>
+  <PPI_ActiveEffects>Эффекты</PPI_ActiveEffects>
+  <PPI_BonusSensitivity>Психочувствительность {0}</PPI_BonusSensitivity>
+  <PPI_BonusManipulation>Манипуляция {0}</PPI_BonusManipulation>
+  <PPI_BonusWork>Общая скорость работы {0}</PPI_BonusWork>
+  <PPI_BonusHealing>Скорость естественного заживления {0}</PPI_BonusHealing>
+  <PPI_BonusBirthday>Шанс отменить биологическое старение в день рождения {0}</PPI_BonusBirthday>
+  <PPI_BonusAgeIllness>Шанс возрастных болезней {0}</PPI_BonusAgeIllness>
+  <PPI_BonusMovement>Скорость передвижения {0}</PPI_BonusMovement>
+  <PPI_BonusDodge>Шанс уклонения в ближнем бою {0}</PPI_BonusDodge>
+  <PPI_BonusMeleeCooldown>Интервал между атаками в ближнем бою {0}</PPI_BonusMeleeCooldown>
+  <PPI_BonusParry>Шанс парирования в ближнем бою {0}</PPI_BonusParry>
+  <PPI_BonusHit>Шанс попадания в ближнем бою {0}</PPI_BonusHit>
+  <PPI_BonusIncomingDamage>Получаемый урон от оружия {0}</PPI_BonusIncomingDamage>
+  <PPI_BonusPainShockThreshold>Порог болевого шока {0}</PPI_BonusPainShockThreshold>
+  <PPI_BonusMeleeDamage>Урон в ближнем бою {0}</PPI_BonusMeleeDamage>
+  <PPI_BonusPenetration>Бронепробитие в ближнем бою {0}</PPI_BonusPenetration>
+  <PPI_BonusPerfectMemory>Заживляет 1 ед. повреждений в день.</PPI_BonusPerfectMemory>
+  <PPI_ErosionMood>Настроение {0}</PPI_ErosionMood>
+  <PPI_ErosionMemories>Следующие касты за счёт памяти могут стирать воспоминания и снижать уровень досуга.</PPI_ErosionMemories>
+  <PPI_ErosionSocial>Следующие касты за счёт памяти могут ухудшать отношения.</PPI_ErosionSocial>
+  <PPI_ErosionExperience>Следующие касты за счёт памяти могут отнимать опыт навыков.</PPI_ErosionExperience>
+  <PPI_ErosionCritical>Получение опыта, восполнение досуга и восстановление памяти замедлены до {0} от обычной скорости.</PPI_ErosionCritical>
+  <PPI_WeaponCast>Псикаст оружия · {0}</PPI_WeaponCast>
+  <PPI_WeaponCastTime>Расходует 1 заряд оружия.</PPI_WeaponCastTime>
+  <PPI_WeaponCastFocus>Базовая стоимость в пси-фокусе оружия — {0}.</PPI_WeaponCastFocus>
+  <PPI_WeaponCastMemory>Добавляет {0} ед. эрозии памяти.</PPI_WeaponCastMemory>
+</LanguageData>
+
+
+
+

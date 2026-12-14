@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>PPI_PsycastInfusion</defName>
+    <label>psycast infusion</label>
+    <description>Imbue a persona weapon with a psycast and its own power source.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites><li>MicroelectronicsBasics</li><li>Fabrication</li></prerequisites>
+    <researchViewX>17</researchViewX>
+    <researchViewY>5</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PPI_InfusionBench</defName>
+    <label>psycast infusion station</label>
+    <description>Used by a qualified psycaster to infuse a persona weapon.</description>
+    <thingClass>PersonaPsycastInfusion.InfusionBench</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Production/PPI_InfusionBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.35,1.12)</drawSize>
+    </graphicData>
+    <costList><Steel>120</Steel><Plasteel>40</Plasteel><ComponentIndustrial>4</ComponentIndustrial><ComponentSpacer>2</ComponentSpacer></costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <statBases><WorkToBuild>3000</WorkToBuild><MaxHitPoints>180</MaxHitPoints><Flammability>1</Flammability></statBases>
+    <size>(3,1)</size>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <researchPrerequisites><li>PPI_PsycastInfusion</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>350</basePowerConsumption></li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PPI_PerformInfusion</defName>
+    <driverClass>PersonaPsycastInfusion.JobDriver_PsycastInfusion</driverClass>
+    <reportString>infusing a persona weapon at TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>PPI_VpeItemCast</defName>
+    <driverClass>PersonaPsycastInfusion.JobDriver_ItemVpeCast</driverClass>
+    <reportString>using an infused psycast.</reportString>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PPI_PerformInfusion</defName>
+    <label>infuse persona weapons</label>
+    <giverClass>PersonaPsycastInfusion.WorkGiver_PsycastInfusion</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>85</priorityInType>
+    <verb>infuse</verb>
+    <gerund>infusing</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+  </WorkGiverDef>
+
+  <PersonaPsycastInfusion.InfusionSettings>
+    <defName>PPI_Defaults</defName>
+  </PersonaPsycastInfusion.InfusionSettings>
+</Defs>
+
