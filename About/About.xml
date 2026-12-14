@@ -10,6 +10,6 @@
     <li><packageId>ludeon.rimworld.royalty</packageId><displayName>Royalty</displayName></li>
   </modDependencies>
   <loadAfter><li>faustman.psycastframework</li><li>ludeon.rimworld.royalty</li><li>brrainz.harmony</li></loadAfter>
-  <description>Infuse persona weapons with autonomous psycasts powered by Time, Focus or Memory.</description>
+  <description>Infuse persona weapons with psycasts powered by Time, Focus or Memory.</description>
 </ModMetaData>
 

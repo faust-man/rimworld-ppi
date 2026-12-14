@@ -20,16 +20,13 @@ namespace PersonaPsycastInfusion
             var outer = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75);
             Widgets.DrawWindowBackground(outer);
             var contents = outer.ContractedBy(5);
-            var bar = new Rect(contents.x, contents.y + 23, contents.width, 22);
+            var bar = new Rect(contents.x, contents.y + 28, contents.width, 22);
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleCenter;
             Widgets.Label(new Rect(contents.x, contents.y, contents.width, 22), "PPI_WeaponFocus".Translate());
             Widgets.FillableBar(bar, infusion.FocusStored / infusion.FocusCapacity, Full, Empty, false);
             Widgets.Label(bar, infusion.FocusStored.ToString("0.#") + " / " + infusion.FocusCapacity);
             Text.Anchor = TextAnchor.UpperLeft;
-            var button = new Rect(contents.x, contents.yMax - 19, contents.width, 19);
-            if (Widgets.ButtonText(button, (infusion.FocusPaused ? "PPI_Resume" : "PPI_Pause").Translate()))
-                infusion.ToggleFocus();
             Text.Font = GameFont.Small;
             return new GizmoResult(GizmoState.Clear);
         }

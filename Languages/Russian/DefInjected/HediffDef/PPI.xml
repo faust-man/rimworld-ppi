@@ -3,7 +3,7 @@
   <PPI_FocusSickness.label>псионическое истощение</PPI_FocusSickness.label>
   <PPI_FocusSickness.description>Питание оружия истощило псионические резервы этой пешки.</PPI_FocusSickness.description>
   <PPI_MemoryErosion.label>эрозия памяти</PPI_MemoryErosion.label>
-  <PPI_MemoryErosion.description>Автономные псикасты повредили память этой пешки.</PPI_MemoryErosion.description>
+  <PPI_MemoryErosion.description>Псикасты оружия повредили память этой пешки.</PPI_MemoryErosion.description>
   <PPI_MemoryErosion.stages.0.label>угасание воспоминаний</PPI_MemoryErosion.stages.0.label>
   <PPI_MemoryErosion.stages.1.label>ослабление связей</PPI_MemoryErosion.stages.1.label>
   <PPI_MemoryErosion.stages.2.label>утрата знаний</PPI_MemoryErosion.stages.2.label>

@@ -15,13 +15,12 @@ namespace PersonaPsycastInfusion
         public bool allowRanged;
         public bool allowNpcCasting = true;
         public int noQualityFallback = 2;
-        public int[] qualityLevelCaps = { 1, 2, 3, 4, 5, 6, int.MaxValue };
-        public int[] timeQualityCaps = { 1, 2, 3, 4, 5, 6, 7 };
-        public float[] focusCapacity = { 40, 60, 80, 100, 125, 150, 200 };
-        public float[] casterSensitivity = { 0.4f, 0.6f, 0.8f, 1, 1.25f, 1.5f, 2 };
-        public float[] virtualHeatCapacity = { 40, 60, 80, 100, 125, 150, 200 };
-        public float[] synchronizationLimit = { 20, 30, 45, 60, 75, 90, 100 };
-        public int[] eltexPrices = { 10, 25, 50, 100, 175, 275, 400 };
+        public int[] qualityLevelCaps = { 1, 2, 3, 4, 5, int.MaxValue, int.MaxValue };
+        public int[] timeQualityCaps = { 1, 2, 3, 4, 5, 7, 7 };
+        public float[] focusCapacity = { 40, 60, 80, 100, 125, 200, 200 };
+        public float[] casterSensitivity = { 0.4f, 0.6f, 0.8f, 1, 1.25f, 2, 2 };
+        public float[] virtualHeatCapacity = { 40, 60, 80, 100, 125, 200, 200 };
+        public float[] synchronizationLimit = { 20, 30, 45, 60, 75, 100, 100 };
         public string eltexDef = "Eltex";
         public float minimumFocusPrice = 5;
         public float storageTimeRate = 0.25f;
@@ -96,8 +95,8 @@ namespace PersonaPsycastInfusion
         internal static InfusionSettings Settings =>
             DefDatabase<InfusionSettings>.GetNamedSilentFail("PPI_Defaults") ?? Defaults;
 
-        internal static int Quality(Thing weapon) => weapon.TryGetQuality(out var quality)
-            ? (int)quality : Math.Max(0, Math.Min(6, Settings.noQualityFallback));
+        internal static int Quality(Thing weapon) => Math.Max(0, Math.Min((int)QualityCategory.Masterwork,
+            weapon.TryGetQuality(out var quality) ? (int)quality : Settings.noQualityFallback));
 
         internal static int OriginalLevel(Def def) => def is AbilityDef royalty
             ? Math.Max(1, royalty.level) : Math.Max(1, VpeCatalog.Level(def));
@@ -135,7 +134,7 @@ namespace PersonaPsycastInfusion
             var comps = weapon as ThingWithComps;
             if (comps == null || weapon.Destroyed || !weapon.def.IsWeapon)
                 return false;
-            if (!weapon.def.IsMeleeWeapon && !Settings.allowRanged && !IsSupportedHybrid(weapon.def.defName))
+            if (!weapon.def.IsMeleeWeapon && !Settings.allowRanged && !IsReviewedRangedWeapon(weapon.def.defName))
                 return false;
 
             var policy = weapon.def.GetModExtension<WeaponInfusionExtension>();
@@ -150,9 +149,12 @@ namespace PersonaPsycastInfusion
                 || c is PsycastFramework.IItemPsycastHost && !(c is InfusionComp));
         }
 
-        private static bool IsSupportedHybrid(string defName) =>
+        private static bool IsReviewedRangedWeapon(string defName) =>
             defName == "CAT_MonoWhipClaw" || defName == "CAT_MonoWhipClawBladelink"
-            || defName == "CAT_MonoChargeLance" || defName == "CAT_MonoChargeLanceBladelink";
+            || defName == "CAT_MonoChargeLance" || defName == "CAT_MonoChargeLanceBladelink"
+            || defName == "CAT_Fletcher_Crossbow" || defName == "CAT_PlasmaSaw" || defName == "CAT_PlasmaSawBladelink"
+            || defName == "CAT_ZeusTome" || defName == "CAT_ZeusTomeBladelink"
+            || defName == "CAT_ToxGauntlet" || defName == "CAT_ToxGauntletBladelink";
 
         internal static bool AllowedQuality(Thing weapon, Def ability) =>
             EffectiveLevel(ability) <= MaximumWeaponLevel(weapon);
@@ -166,11 +168,14 @@ namespace PersonaPsycastInfusion
 
         internal static string MasterIssue(Pawn master, Def ability, InfusionSource source)
         {
-            if (!CanSelectMaster(master)) return "PPI_MasterUnavailable".Translate();
+            if (master?.skills == null || master.Dead || master.Downed
+                || source == InfusionSource.Eltex && !CanSelectMaster(master))
+                return "PPI_MasterUnavailable".Translate();
             int intellectual = master.skills.GetSkill(SkillDefOf.Intellectual).Level;
             int minimumIntellectual = Math.Max(0, Settings.minimumIntellectual);
             if (intellectual < minimumIntellectual)
                 return "PPI_MasterIntellectual".Translate(minimumIntellectual, intellectual);
+            if (source == InfusionSource.Neuroformer) return null;
             int required = ability.GetModExtension<PsycastInfusionExtension>()?.masterLevel ?? 0;
             int minimum = Math.Max(1, Settings.minimumPsylink);
             if (required <= 0)
@@ -203,13 +208,7 @@ namespace PersonaPsycastInfusion
         internal static int Price(InfusionSource source, Def ability)
         {
             if (source == InfusionSource.Neuroformer) return 1;
-            var extension = ability.GetModExtension<PsycastInfusionExtension>();
-            if (extension?.eltexPrice > 0) return extension.eltexPrice;
-            var prices = Settings.eltexPrices;
-            if (prices == null || prices.Length == 0) prices = Defaults.eltexPrices;
-            int level = CalculationLevel(ability);
-            int price = prices[Math.Min(prices.Length, level) - 1];
-            return price > 0 ? price : Defaults.eltexPrices[Math.Min(7, level) - 1];
+            return EffectiveLevel(ability);
         }
 
         internal static float FocusLimit(int quality) => FloatAt(Settings.focusCapacity, Defaults.focusCapacity, quality);
@@ -228,11 +227,21 @@ namespace PersonaPsycastInfusion
             level >= 5 ? 1 : Math.Min(Math.Max(1, Math.Max(1, Math.Min(1024, Settings.timeBaseChargeCount)) - level),
                 IntAt(Settings.timeQualityCaps, Defaults.timeQualityCaps, quality));
 
-        internal static double RechargeTicks(int level)
+        internal static float BaseFocusPrice(Def ability)
+        {
+            float price = ability.GetModExtension<PsycastInfusionExtension>()?.focusPrice ?? -1f;
+            if (price < 0)
+                price = (ability is AbilityDef royalty ? royalty.PsyfocusCost
+                    : VpeCatalog.Adapter?.FocusCost(null, ability) ?? float.NaN) * 100;
+            return float.IsNaN(price) || float.IsInfinity(price) ? MinimumFocusPrice : Math.Max(MinimumFocusPrice, price);
+        }
+
+        internal static double RechargeTicks(Def ability, int quality)
         {
             double hours = Math.Min(Positive(Settings.timeRechargeHourCap, 1440),
-                Math.Pow(Positive(Settings.timeRechargeBase, 2), level));
-            return Math.Max(1, hours * Hour);
+                Math.Pow(Positive(Settings.timeRechargeBase, 2), CalculationLevel(ability)));
+            double dailyFocus = 50 + 10 * Math.Max(0, quality - (int)QualityCategory.Normal);
+            return Math.Max(hours * Hour, Day * BaseFocusPrice(ability) / dailyFocus);
         }
 
         internal static int Cooldown(int level)

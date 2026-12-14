@@ -16,7 +16,7 @@ namespace PersonaPsycastInfusion
         private int lastBirthdayTick = -1;
         private bool evaluatingProfile;
         private InfusionComp Infusion => weapon?.GetComp<InfusionComp>();
-        public override string SeverityLabel => Severity.ToString("0.#") + "%";
+        public override string SeverityLabel => Severity.ToString("0") + "%";
 
         public override void ExposeData()
         {
@@ -42,14 +42,14 @@ namespace PersonaPsycastInfusion
             get
             {
                 var lines = new List<string>();
-                void Add(string key, float delta, bool points = false)
+                void Add(string key, float delta)
                 {
-                    if (Math.Abs(delta) < 0.00005f) return;
-                    string value = (delta * 100).ToString("+0.##;-0.##;0") + (points ? " " + "PPI_PercentagePoints".Translate() : "%");
+                    if (Math.Abs(delta) < 0.005f) return;
+                    string value = (delta * 100).ToString("+0;-0;0") + "%";
                     lines.Add(key.Translate(value));
                 }
 
-                Add("PPI_BonusSensitivity", Sensitivity, true);
+                Add("PPI_BonusSensitivity", Sensitivity);
                 switch (Infusion?.Mode)
                 {
                     case PowerMode.Time:
@@ -58,23 +58,24 @@ namespace PersonaPsycastInfusion
                         Add("PPI_BonusHealing", Bonus(60, 0.25f));
                         if (pawn.DevelopmentalStage.Adult())
                         {
-                            Add("PPI_BonusBirthday", Bonus(80, 1), true);
+                            Add("PPI_BonusBirthday", Bonus(80, 1));
                             Add("PPI_BonusAgeIllness", -Bonus(80, 0.5f));
                         }
                         if (Perfect) Add("PPI_BonusMovement", 0.2f);
                         break;
                     case PowerMode.Focus:
+                        if (Infusion.Wearer == pawn) Add("PPI_BonusFocusChargeCost", FocusChargeCost(Infusion, pawn) - 1);
                         Add("PPI_BonusMovement", Bonus(20, 0.25f));
-                        Add("PPI_BonusDodge", Bonus(40, 0.15f), true);
+                        Add("PPI_BonusDodge", Bonus(40, 0.15f));
                         Add("PPI_BonusMeleeCooldown", Math.Max(0.05f, 1 - Bonus(60, 0.15f)) - 1);
-                        if (CombatExtendedActive) Add("PPI_BonusParry", Bonus(80, 0.1f), true);
-                        else Add("PPI_BonusHit", Bonus(80, 0.15f), true);
+                        if (CombatExtendedActive) Add("PPI_BonusParry", Bonus(80, 0.1f));
+                        else Add("PPI_BonusHit", Bonus(80, 0.15f));
                         if (Perfect) Add("PPI_BonusIncomingDamage", -0.2f);
                         break;
                     case PowerMode.Memory:
                         Add("PPI_BonusPainShockThreshold", Bonus(20, 0.10f));
                         Add("PPI_BonusMeleeDamage", Bonus(40, 0.12f));
-                        if (CombatExtendedActive) Add("PPI_BonusParry", Bonus(40, 0.05f), true);
+                        if (CombatExtendedActive) Add("PPI_BonusParry", Bonus(40, 0.05f));
                         Add("PPI_BonusIncomingDamage", -Bonus(60, 0.05f));
                         Add("PPI_BonusPenetration", Bonus(80, 0.08f));
                         if (Perfect) lines.Add("PPI_BonusPerfectMemory".Translate());
@@ -109,6 +110,13 @@ namespace PersonaPsycastInfusion
             return residual;
         }
         private static Pawn Owner(InfusionComp item) => item.parent.GetComp<CompBladelinkWeapon>()?.CodedPawn;
+
+        internal static float FocusChargeCost(InfusionComp item, Pawn pawn)
+        {
+            var link = For(pawn);
+            return link?.weapon == item.parent && Owner(item) == pawn
+                ? Math.Max(0.01f, 1 - link.Severity * 0.005f) : 1;
+        }
 
         internal static float OwnSensitivity(Pawn pawn) =>
             pawn.GetStatValue(StatDefOf.PsychicSensitivity) - (For(pawn)?.Sensitivity ?? 0);
@@ -347,9 +355,11 @@ namespace PersonaPsycastInfusion
             }
             var bench = DefDatabase<ThingDef>.GetNamed("PPI_InfusionBench");
             var eltex = InfusionRules.Resource(InfusionSource.Eltex);
-            if (eltex != null) bench.costList.Add(new ThingDefCountClass(eltex, 20));
+            if (eltex != null) bench.costList.Add(new ThingDefCountClass(eltex, 2));
             else bench.costList.First(cost => cost.thingDef == ThingDefOf.Plasteel).count += 20;
-            new Harmony("faustman.personapsycastinfusion").PatchAll(typeof(InfusionBootstrap).Assembly);
+            var harmony = new Harmony("faustman.personapsycastinfusion");
+            harmony.PatchAll(typeof(InfusionBootstrap).Assembly);
+            PersonaWeaponsUnboundCompatibility.Install(harmony);
         }
     }
 

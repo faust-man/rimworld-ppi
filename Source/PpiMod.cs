@@ -17,7 +17,13 @@ namespace PersonaPsycastInfusion
             "MeleeWeapon_PsyfocusStaff", "VFEE_MeleeWeapon_Toxblade",
             "CAT_MonoGreatsword", "CAT_MonoBastardSword", "CAT_MonoBusterSword",
             "CAT_MonoWarSpear", "CAT_MonoGlaive", "CAT_MonoWhipClaw",
-            "CAT_MonoOdachi", "CAT_MonoChargeLance"
+            "CAT_MonoOdachi", "CAT_MonoChargeLance",
+            "CAT_ToxRapier", "CAT_ToxCurvedBlade", "CAT_ToxGauntlet", "CAT_ToxTriblade",
+            "CAT_ToxScythe", "CAT_AcidScythe", "CAT_Fletcher_Crossbow",
+            "CAT_PlasmaAxe", "CAT_PlasmaHalberd", "CAT_PlasmaKhopesh", "CAT_PlasmaScythe",
+            "CAT_PlasmaTwinBlades", "CAT_PlasmaCleaver", "CAT_PlasmaGreatsword", "CAT_PlasmaSaw",
+            "CAT_ZeusKanabo", "CAT_ZeusQuarterstaff", "CAT_ZeusNunchucks", "CAT_ZeusJian",
+            "CAT_ZeusTome", "CAT_ZeusBaton", "CAT_ZeusGreathammer", "CAT_ZeusStandard"
         };
 
         private static readonly FieldInfo[] GameplayFields = typeof(InfusionSettings)
@@ -115,7 +121,8 @@ namespace PersonaPsycastInfusion
             if (Widgets.ButtonText(new Rect(rect.x, rect.y + 79, rect.width, 28), "PPI_SettingsClearBlocked".Translate()))
                 settings.Blocked.Clear();
 
-            var definitions = DefDatabase<AbilityDef>.AllDefsListForReading.Where(def => def.IsPsycast).Cast<Def>()
+            var definitions = DefDatabase<AbilityDef>.AllDefsListForReading
+                .Where(def => def.IsPsycast && !VpeCatalog.ReplacesRoyalty(def)).Cast<Def>()
                 .Concat(VpeCatalog.Entries.Select(entry => entry.Definition))
                 .ToDictionary(VpeCatalog.SaveId);
             var ids = definitions.Keys.Concat(settings.Blocked).Distinct().Where(id => !onlyBlocked || settings.Blocked.Contains(id))

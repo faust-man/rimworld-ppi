@@ -26,7 +26,7 @@ namespace PersonaPsycastInfusion
         private float timeProgress;
         private List<float> timeDelays;
         private float focus;
-        private bool paused;
+
         private Pawn previousWearer;
         private Pawn comaPawn;
         private float marketPremium;
@@ -54,15 +54,9 @@ namespace PersonaPsycastInfusion
                 && (!extensionFaulted || Extension.StateVersion != extensionVersion));
         internal int Level => InfusionRules.CalculationLevel(PsycastDefinition);
         internal float FocusStored => focus;
-        internal bool FocusPaused => paused;
+
         internal int FocusLockRemaining => Math.Max(0, rechargeUnlock - Now);
         internal bool HasSustainedEffect => sustainedEffect != null;
-
-        internal void ToggleFocus()
-        {
-            Advance(Wearer);
-            paused = !paused;
-        }
 
         internal float FocusCapacity => InfusionRules.FocusLimit(Quality);
         internal int TimeCapacity => InfusionRules.Charges(Level, Quality);
@@ -139,7 +133,7 @@ namespace PersonaPsycastInfusion
             destination.timeProgress = timeProgress;
             destination.timeDelays = timeDelays;
             destination.focus = focus;
-            destination.paused = paused;
+
             destination.previousWearer = previousWearer;
             destination.comaPawn = comaPawn;
             destination.marketPremium = marketPremium;
@@ -174,7 +168,7 @@ namespace PersonaPsycastInfusion
             timeProgress = 0;
             timeDelays = null;
             focus = 0;
-            paused = false;
+
             previousWearer = null;
             comaPawn = null;
             marketPremium = 0;
@@ -197,7 +191,7 @@ namespace PersonaPsycastInfusion
             Scribe_Values.Look(ref timeProgress, "ppiTimeProgress");
             Scribe_Collections.Look(ref timeDelays, "ppiTimeDelays", LookMode.Value);
             Scribe_Values.Look(ref focus, "ppiFocus");
-            Scribe_Values.Look(ref paused, "ppiSuspended");
+
             Scribe_Values.Look(ref marketPremium, "ppiPremium");
             Scribe_References.Look(ref previousWearer, "ppiPreviousWearer");
             Scribe_References.Look(ref comaPawn, "ppiComaPawn");
@@ -331,12 +325,14 @@ namespace PersonaPsycastInfusion
                 if (comaPawn != null && !comaPawn.Dead && comaPawn.health.hediffSet.HasHediff(FocusSickness.ComaDef))
                     return;
                 comaPawn = null;
-                if (!Active || paused || wearer == null || wearer.Dead || wearer.Downed || !wearer.Awake())
+                if (!Active || wearer == null || wearer.Dead || wearer.Downed || !wearer.Awake())
                     return;
                 int availableTicks = now - Math.Max(from, Math.Max(rechargeUnlock, comaEnd));
                 if (availableTicks <= 0 || focus >= FocusCapacity) return;
                 float possible = FocusCapacity * availableTicks / (Math.Max(1f, InfusionRules.Settings.focusRechargeHours) * InfusionRules.Hour);
-                focus += FocusSickness.Donate(wearer, Math.Min(possible, FocusCapacity - focus), this);
+                float wanted = Math.Min(possible, FocusCapacity - focus);
+                float cost = Synchronization.FocusChargeCost(this, wearer);
+                focus = Math.Min(FocusCapacity, focus + FocusSickness.Donate(wearer, wanted * cost, this) / cost);
             }
         }
 
@@ -352,7 +348,7 @@ namespace PersonaPsycastInfusion
         private void AdvanceTime(double ticks, float rate, int capacity)
         {
             if (rate <= 0) return;
-            double duration = InfusionRules.RechargeTicks(Level) / rate;
+            double duration = InfusionRules.RechargeTicks(PsycastDefinition, Quality) / rate;
             while (ticks > 0 && ready < capacity)
             {
                 if (timeDelays?.Count > 0 && timeDelays[0] > 0)
@@ -421,7 +417,7 @@ namespace PersonaPsycastInfusion
             if (!Active || HasSustainedEffect || rate <= 0)
                 return charges + "\n" + "PPI_TimeRechargePaused".Translate();
             double delay = timeDelays?.Count > 0 ? timeDelays[0] : 0;
-            double remaining = delay + (1 - timeProgress) * InfusionRules.RechargeTicks(Level) / rate;
+            double remaining = delay + (1 - timeProgress) * InfusionRules.RechargeTicks(PsycastDefinition, Quality) / rate;
             int ticks = (int)Math.Min(int.MaxValue, Math.Max(1, Math.Ceiling(remaining)));
             return charges + "\n" + "PPI_TimeRechargeRemaining".Translate(ticks.ToStringTicksToPeriod());
         }

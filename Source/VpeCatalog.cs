@@ -44,6 +44,16 @@ namespace PersonaPsycastInfusion
 
         internal static int Level(Def def) => Entry(def.defName)?.Level ?? 0;
 
+        internal static bool ReplacesRoyalty(AbilityDef def)
+        {
+            if (def.modContentPack?.PackageId != "ludeon.rimworld.royalty") return false;
+            string name = def.defName;
+            if (name == "EntropyDump") name = "NeuralHeatDump";
+            if (name == "BulletShield") name = "Skipshield";
+            return Entries.Any(entry => string.Equals(entry.Definition.defName, "VPE_" + name,
+                StringComparison.OrdinalIgnoreCase));
+        }
+
         private static VpeCatalogEntry Entry(string defName)
         {
             if (byName == null) byName = Entries.ToDictionary(entry => entry.Definition.defName);

@@ -25,7 +25,6 @@
   <PPI_TimeRechargePaused>Recharge paused</PPI_TimeRechargePaused>
   <PPI_OriginalComaDelay>The weapon converts the caster's original coma cost into an additional delay.</PPI_OriginalComaDelay>
   <PPI_FocusStatus>Weapon psyfocus {0}/{1}</PPI_FocusStatus>
-  <PPI_PauseFocus>Toggle psyfocus absorption.</PPI_PauseFocus>
   <PPI_ErosionPrice>Erosion per cast {0}</PPI_ErosionPrice>
   <PPI_OrderStatus>Infusion {0} · {1} · work remaining {2}</PPI_OrderStatus>
   <PPI_WorkRequired>Work required {0}</PPI_WorkRequired>
@@ -39,7 +38,7 @@
   <PPI_TimePreview>Charges {0} · {1} game hours per charge</PPI_TimePreview>
   <PPI_FocusPreview>Base cost {0} psyfocus points · recovery {1} s</PPI_FocusPreview>
   <PPI_MemoryPreview>Erosion {0} · recovery {1} s</PPI_MemoryPreview>
-  <PPI_WeaponFocus>Weapon psyfocus</PPI_WeaponFocus><PPI_Pause>Pause</PPI_Pause><PPI_Resume>Resume</PPI_Resume>
+  <PPI_WeaponFocus>Weapon psyfocus</PPI_WeaponFocus>
   <PPI_CooldownRemaining>The weapon is recovering. {0} remaining.</PPI_CooldownRemaining>
   <PPI_MissingMode>Power mode provider {0} is unavailable.</PPI_MissingMode>
   <PPI_AllPaths>All paths</PPI_AllPaths><PPI_Search>Search by psycast name</PPI_Search>
@@ -69,7 +68,6 @@
   <PPI_MasterLevel>Requires psycaster level {0} in this psycast’s system. Selected psycaster has {1}.</PPI_MasterLevel>
   <PPI_MasterDoesNotKnow>To use eltex, the selected psycaster must know this psycast.</PPI_MasterDoesNotKnow>
   <PPI_WeaponLevelLimit>This psycast requires level {0}. The weapon’s quality allows up to level {1}.</PPI_WeaponLevelLimit>
-  <PPI_PercentagePoints>pp</PPI_PercentagePoints>
   <PPI_ActiveEffects>Effects</PPI_ActiveEffects>
   <PPI_BonusSensitivity>Psychic sensitivity {0}</PPI_BonusSensitivity>
   <PPI_BonusManipulation>Manipulation {0}</PPI_BonusManipulation>
@@ -78,6 +76,7 @@
   <PPI_BonusBirthday>Chance to cancel biological aging on a birthday {0}</PPI_BonusBirthday>
   <PPI_BonusAgeIllness>Chance of age-related ailments {0}</PPI_BonusAgeIllness>
   <PPI_BonusMovement>Movement speed {0}</PPI_BonusMovement>
+  <PPI_BonusFocusChargeCost>Focus charging cost {0}</PPI_BonusFocusChargeCost>
   <PPI_BonusDodge>Melee dodge chance {0}</PPI_BonusDodge>
   <PPI_BonusMeleeCooldown>Melee attack cooldown {0}</PPI_BonusMeleeCooldown>
   <PPI_BonusParry>Melee parry chance {0}</PPI_BonusParry>

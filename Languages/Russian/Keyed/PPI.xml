@@ -25,7 +25,6 @@
   <PPI_TimeRechargePaused>Перезарядка приостановлена</PPI_TimeRechargePaused>
   <PPI_OriginalComaDelay>Оружие заменяет исходную кому кастера дополнительной задержкой.</PPI_OriginalComaDelay>
   <PPI_FocusStatus>Пси-фокус оружия {0}/{1}</PPI_FocusStatus>
-  <PPI_PauseFocus>Приостановить или возобновить поглощение пси-фокуса.</PPI_PauseFocus>
   <PPI_ErosionPrice>Эрозия за применение {0}</PPI_ErosionPrice>
   <PPI_OrderStatus>Инфузия {0} · {1} · осталось работы {2}</PPI_OrderStatus>
   <PPI_WorkRequired>Объём работы {0}</PPI_WorkRequired>
@@ -39,7 +38,7 @@
   <PPI_TimePreview>Заряды {0} · {1} игровых ч на заряд</PPI_TimePreview>
   <PPI_FocusPreview>Базовая цена {0} п.п. пси-фокуса · КД {1} с</PPI_FocusPreview>
   <PPI_MemoryPreview>Эрозия {0} · КД {1} с</PPI_MemoryPreview>
-  <PPI_WeaponFocus>Пси-фокус оружия</PPI_WeaponFocus><PPI_Pause>Пауза</PPI_Pause><PPI_Resume>Возобновить</PPI_Resume>
+  <PPI_WeaponFocus>Пси-фокус оружия</PPI_WeaponFocus>
   <PPI_CooldownRemaining>Оружие восстанавливается. Осталось {0}.</PPI_CooldownRemaining>
   <PPI_MissingMode>Провайдер режима {0} отсутствует.</PPI_MissingMode>
   <PPI_AllPaths>Все пути</PPI_AllPaths><PPI_Search>Поиск по названию псикаста</PPI_Search>
@@ -69,7 +68,6 @@
   <PPI_MasterLevel>Нужен уровень псикастера {0} в системе этой способности. У выбранного псикастера {1}.</PPI_MasterLevel>
   <PPI_MasterDoesNotKnow>Для инфузии за эльтекс выбранный псикастер должен знать эту способность.</PPI_MasterDoesNotKnow>
   <PPI_WeaponLevelLimit>Уровень псикаста {0}. Качество оружия допускает уровень не выше {1}.</PPI_WeaponLevelLimit>
-  <PPI_PercentagePoints>п. п.</PPI_PercentagePoints>
   <PPI_ActiveEffects>Эффекты</PPI_ActiveEffects>
   <PPI_BonusSensitivity>Психочувствительность {0}</PPI_BonusSensitivity>
   <PPI_BonusManipulation>Манипуляция {0}</PPI_BonusManipulation>
@@ -78,6 +76,7 @@
   <PPI_BonusBirthday>Шанс отменить биологическое старение в день рождения {0}</PPI_BonusBirthday>
   <PPI_BonusAgeIllness>Шанс возрастных болезней {0}</PPI_BonusAgeIllness>
   <PPI_BonusMovement>Скорость передвижения {0}</PPI_BonusMovement>
+  <PPI_BonusFocusChargeCost>Расход на зарядку концентрации {0}</PPI_BonusFocusChargeCost>
   <PPI_BonusDodge>Шанс уклонения в ближнем бою {0}</PPI_BonusDodge>
   <PPI_BonusMeleeCooldown>Интервал между атаками в ближнем бою {0}</PPI_BonusMeleeCooldown>
   <PPI_BonusParry>Шанс парирования в ближнем бою {0}</PPI_BonusParry>

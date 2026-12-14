@@ -93,6 +93,7 @@ namespace PersonaPsycastInfusion
             InfusionSource funding, string providerId = null, string operationId = null)
         {
             if (HasOrder || item?.Map != Map || worker?.Map != Map
+                || ability is AbilityDef royalty && VpeCatalog.ReplacesRoyalty(royalty)
                 || Check(item, worker, ability, funding) != null
                 || ModeFailure(item, worker, ability, power, providerId) != null)
                 return false;
@@ -375,6 +376,13 @@ namespace PersonaPsycastInfusion
 
         public override Vector2 InitialSize => new Vector2(790, 580);
 
+        private Pawn Worker => source == InfusionSource.Eltex ? master : bench.Map.mapPawns.FreeColonistsSpawned
+            .Where(pawn => pawn.skills != null && !pawn.Dead && !pawn.Downed
+                && !pawn.WorkTagIsDisabled(WorkTags.Crafting)
+                && pawn.CanReach(bench, PathEndMode.InteractionCell, Danger.Some)
+                && (item == null || pawn.CanReach(item, PathEndMode.Touch, Danger.Some)))
+            .OrderByDescending(pawn => pawn.skills.GetSkill(SkillDefOf.Intellectual).Level).FirstOrDefault();
+
         public override void DoWindowContents(Rect rect)
         {
             Widgets.Label(new Rect(0, 0, rect.width - 35, 28), "PPI_BenchTitle".Translate());
@@ -383,7 +391,8 @@ namespace PersonaPsycastInfusion
                 bench.Map.listerThings.AllThings.OfType<ThingWithComps>().Where(thing =>
                     InfusionRules.Eligible(thing) && thing.GetComp<InfusionComp>()?.Infused == false),
                 thing => thing.LabelCap, thing => item = thing);
-            Choose(new Rect(half + 12, 34, half, 30), master?.LabelShortCap.ToString() ?? "PPI_SelectMaster".Translate().ToString(),
+            if (source == InfusionSource.Eltex)
+                Choose(new Rect(half + 12, 34, half, 30), master?.LabelShortCap.ToString() ?? "PPI_SelectMaster".Translate().ToString(),
                 bench.Map.mapPawns.FreeColonistsSpawned.Where(InfusionRules.CanSelectMaster),
                 pawn => pawn.LabelShortCap, pawn => master = pawn, "PPI_NoPsycasters");
             Choose(new Rect(0, 70, half, 30), ("PPI_" + source).Translate(),
@@ -398,7 +407,8 @@ namespace PersonaPsycastInfusion
                 option => { mode = option.Mode; powerProviderId = option.Provider; });
 
             search = Widgets.TextField(new Rect(0, 108, half, 29), search);
-            var royaltyEntries = DefDatabase<AbilityDef>.AllDefsListForReading.Where(InfusionRules.HasCastAdapter).ToList();
+            var royaltyEntries = DefDatabase<AbilityDef>.AllDefsListForReading.Where(InfusionRules.HasCastAdapter)
+                .Where(def => !VpeCatalog.ReplacesRoyalty(def)).ToList();
             var vpeEntries = VpeCatalog.Entries.Where(entry => InfusionRules.HasCastAdapter(entry.Definition)).ToList();
             Choose(new Rect(half + 12, 108, half, 29), levelFilter == 0 ? "PPI_AllLevels".Translate().ToString() : levelFilter.ToString(),
                 new[] { 0 }.Concat(royaltyEntries
@@ -467,12 +477,13 @@ namespace PersonaPsycastInfusion
                 return;
             }
 
+            var worker = Worker;
             string cause = item == null ? "PPI_SelectWeaponToQueue".Translate().ToString()
-                : master == null ? "PPI_SelectMasterToQueue".Translate().ToString()
-                : InfusionBench.Check(item, master, selected, source);
-            cause ??= InfusionBench.ModeFailure(item, master, selected, mode, powerProviderId);
+                : worker == null && source == InfusionSource.Eltex ? "PPI_SelectMasterToQueue".Translate().ToString()
+                : InfusionBench.Check(item, worker, selected, source);
+            cause ??= InfusionBench.ModeFailure(item, worker, selected, mode, powerProviderId);
             var recipe = cause == null
-                ? bench.Plan(item, master, selected, mode, source, benchModeId, out cause)
+                ? bench.Plan(item, worker, selected, mode, source, benchModeId, out cause)
                 : default;
             var price = recipe.Material == null ? "—" : recipe.Count + " × " + recipe.Material.LabelCap.ToString();
             int level = InfusionRules.CalculationLevel(selected);
@@ -481,12 +492,12 @@ namespace PersonaPsycastInfusion
             {
                 case PowerMode.Time:
                     payment = "PPI_TimePreview".Translate(InfusionRules.Charges(level, item == null ? 2 : InfusionRules.Quality(item)),
-                        (InfusionRules.RechargeTicks(level) / InfusionRules.Hour).ToString("0.#"));
+                        (InfusionRules.RechargeTicks(selected, item == null ? 2 : InfusionRules.Quality(item)) / InfusionRules.Hour).ToString("0.#"));
                     break;
                 case PowerMode.Focus:
                     float overridePrice = selected.GetModExtension<PsycastInfusionExtension>()?.focusPrice ?? -1f;
                     float focusPrice = selected is AbilityDef royalty ? royalty.PsyfocusCost
-                        : VpeCatalog.Adapter?.FocusCost(master, selected) ?? float.NaN;
+                        : VpeCatalog.Adapter?.FocusCost(worker, selected) ?? float.NaN;
                     float previewPrice = Math.Max(InfusionRules.MinimumFocusPrice, overridePrice >= 0 ? overridePrice : focusPrice * 100);
                     payment = "PPI_FocusPreview".Translate(float.IsNaN(previewPrice) || float.IsInfinity(previewPrice)
                         ? "—" : previewPrice.ToString("0.#"),
@@ -500,7 +511,7 @@ namespace PersonaPsycastInfusion
                     if (cause == null)
                     {
                         var provider = PpiApi.PowerMode(powerProviderId);
-                        try { payment = provider.Preview(new PowerModeContext(item, selected, master), null); }
+                        try { payment = provider.Preview(new PowerModeContext(item, selected, worker), null); }
                         catch (Exception error) { PpiApi.LogFailure(provider, error); }
                     }
                     break;
@@ -528,7 +539,7 @@ namespace PersonaPsycastInfusion
             }
             finally { GUI.enabled = guiWasEnabled; }
             if (!guiWasEnabled || !clicked || cause != null) return;
-            if (bench.Queue(item, master, selected, mode, source, powerProviderId, benchModeId))
+            if (bench.Queue(item, Worker, selected, mode, source, powerProviderId, benchModeId))
                 Close();
             else
                 Messages.Message("PPI_OrderQueueFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);

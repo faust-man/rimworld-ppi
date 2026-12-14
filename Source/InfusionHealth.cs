@@ -30,7 +30,7 @@ namespace PersonaPsycastInfusion
 
         internal static HediffDef ComaDef => DefDatabase<HediffDef>.GetNamed("PsychicComa");
         internal static float Get(Pawn pawn) => InfusionHealth.Find<FocusSickness>(pawn, Name)?.Severity ?? 0;
-        public override string SeverityLabel => Severity.ToString("0.#") + " / 100";
+        public override string SeverityLabel => Severity.ToString("0") + "%";
 
         public override HediffStage CurStage
         {
@@ -116,7 +116,7 @@ namespace PersonaPsycastInfusion
 
         internal static float Get(Pawn pawn) => InfusionHealth.Find<MemoryErosion>(pawn, Name)?.Severity ?? 0;
         internal static float Critical(float erosion) => Math.Max(0, Math.Min(1, (400f - erosion) / 100));
-        public override string SeverityLabel => Severity.ToString("0.#") + " / 400";
+        public override string SeverityLabel => Severity.ToString("0") + " / 400";
         public override string TipStringExtra
         {
             get
@@ -129,7 +129,7 @@ namespace PersonaPsycastInfusion
                 if (Severity > 80) lines.Add("PPI_ErosionSocial".Translate());
                 if (Severity > 200) lines.Add("PPI_ErosionExperience".Translate());
                 if (Severity > 300)
-                    lines.Add("PPI_ErosionCritical".Translate(Critical(Severity).ToStringPercent()));
+                    lines.Add("PPI_ErosionCritical".Translate(Critical(Severity).ToStringPercent("F0")));
                 string effects = "PPI_ActiveEffects".Translate() + "\n" + string.Join("\n", lines);
                 string inherited = base.TipStringExtra;
                 return inherited.NullOrEmpty() ? effects : inherited.TrimEndNewlines() + "\n\n" + effects;
