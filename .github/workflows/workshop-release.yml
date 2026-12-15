@@ -1,0 +1,35 @@
+name: Workshop release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: workshop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Package the tagged mod
+        id: package
+        shell: pwsh
+        run: |
+          $zip = ./scripts/Workshop.ps1 -Tag $env:GITHUB_REF_NAME -OutputDirectory $env:RUNNER_TEMP
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+      - name: Attach ZIP to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ZIP: ${{ steps.package.outputs.zip }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME $env:RELEASE_ZIP --verify-tag --generate-notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
